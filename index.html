@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>TAX RELEIF – GST Services Tamil Nadu | M. Mohanraj</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --gold: #c9a84c;
+      --gold-light: #e8c97a;
+      --dark: #0d0d0d;
+      --darker: #070707;
+      --card: #161616;
+      --border: rgba(201,168,76,0.2);
+      --text: #e8e0d0;
+      --muted: #888;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--darker);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; width: 100%; z-index: 100;
+      background: rgba(7,7,7,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 18px 40px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      color: var(--gold);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+    .logo span { color: var(--text); font-size: 0.75rem; display: block; letter-spacing: 4px; font-family: 'DM Sans', sans-serif; font-weight: 300; }
+    nav a {
+      color: var(--muted); text-decoration: none; font-size: 0.85rem;
+      letter-spacing: 1px; text-transform: uppercase; margin-left: 32px;
+      transition: color 0.3s;
+    }
+    nav a:hover { color: var(--gold); }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+      text-align: center;
+      padding: 120px 20px 80px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 80% 60% at 50% 40%, rgba(201,168,76,0.08) 0%, transparent 70%);
+    }
+    .hero-grid {
+      position: absolute; inset: 0; opacity: 0.04;
+      background-image: linear-gradient(var(--gold) 1px, transparent 1px),
+                        linear-gradient(90deg, var(--gold) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+    .badge {
+      display: inline-block;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      font-size: 0.72rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      padding: 6px 18px;
+      border-radius: 20px;
+      margin-bottom: 28px;
+      animation: fadeUp 0.8s ease both;
+    }
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.8rem, 7vw, 5.5rem);
+      line-height: 1.1;
+      color: #fff;
+      margin-bottom: 12px;
+      animation: fadeUp 0.9s ease 0.1s both;
+    }
+    h1 em { color: var(--gold); font-style: normal; }
+    .hero-sub {
+      font-size: 1.05rem;
+      color: var(--muted);
+      max-width: 520px;
+      margin: 0 auto 16px;
+      line-height: 1.7;
+      animation: fadeUp 1s ease 0.2s both;
+    }
+    .hero-location {
+      font-size: 0.8rem;
+      color: var(--gold);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 40px;
+      animation: fadeUp 1s ease 0.3s both;
+    }
+    .hero-btns {
+      display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;
+      animation: fadeUp 1s ease 0.4s both;
+    }
+    .btn-primary {
+      background: var(--gold);
+      color: #000;
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 14px 32px;
+      border: none; border-radius: 4px;
+      cursor: pointer; text-decoration: none;
+      letter-spacing: 0.5px;
+      transition: background 0.3s, transform 0.2s;
+      display: inline-block;
+    }
+    .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
+    .btn-outline {
+      background: transparent;
+      color: var(--gold);
+      font-weight: 500;
+      font-size: 0.9rem;
+      padding: 14px 32px;
+      border: 1px solid var(--gold);
+      border-radius: 4px;
+      cursor: pointer; text-decoration: none;
+      letter-spacing: 0.5px;
+      transition: all 0.3s;
+      display: inline-block;
+    }
+    .btn-outline:hover { background: rgba(201,168,76,0.1); transform: translateY(-2px); }
+
+    /* SERVICES */
+    section { padding: 100px 20px; }
+    .section-label {
+      text-align: center;
+      font-size: 0.72rem;
+      letter-spacing: 4px;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+    .section-title {
+      text-align: center;
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      color: #fff;
+      margin-bottom: 60px;
+    }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .service-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 36px 28px;
+      transition: border-color 0.3s, transform 0.3s;
+    }
+    .service-card:hover {
+      border-color: var(--gold);
+      transform: translateY(-4px);
+    }
+    .service-icon {
+      font-size: 2rem;
+      margin-bottom: 18px;
+    }
+    .service-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      color: #fff;
+      margin-bottom: 10px;
+    }
+    .service-card p {
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    /* WHY US */
+    .why-section { background: var(--card); }
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 32px;
+      max-width: 900px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .why-item h4 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+    .why-item p {
+      font-size: 0.85rem;
+      color: var(--muted);
+      letter-spacing: 0.5px;
+    }
+
+    /* CONTACT FORM */
+    .contact-wrap {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .form-group {
+      margin-bottom: 20px;
+    }
+    .form-group label {
+      display: block;
+      font-size: 0.78rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 14px 16px;
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.3s;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--gold);
+    }
+    .form-group select option { background: #161616; }
+    .form-group textarea { resize: vertical; min-height: 110px; }
+    .form-submit {
+      width: 100%;
+      background: var(--gold);
+      color: #000;
+      font-weight: 700;
+      font-size: 1rem;
+      padding: 16px;
+      border: none; border-radius: 4px;
+      cursor: pointer;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      transition: background 0.3s, transform 0.2s;
+      margin-top: 8px;
+    }
+    .form-submit:hover { background: var(--gold-light); transform: translateY(-2px); }
+    .success-msg {
+      display: none;
+      background: rgba(201,168,76,0.1);
+      border: 1px solid var(--gold);
+      border-radius: 6px;
+      padding: 20px;
+      text-align: center;
+      color: var(--gold);
+      font-size: 1rem;
+      margin-top: 20px;
+    }
+
+    /* WHATSAPP FLOAT */
+    .whatsapp-float {
+      position: fixed;
+      bottom: 28px; right: 28px;
+      z-index: 200;
+      background: #25D366;
+      color: #fff;
+      width: 60px; height: 60px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.8rem;
+      box-shadow: 0 4px 20px rgba(37,211,102,0.4);
+      text-decoration: none;
+      transition: transform 0.3s;
+      animation: pulse 2s infinite;
+    }
+    .whatsapp-float:hover { transform: scale(1.1); }
+
+    /* FOOTER */
+    footer {
+      background: var(--darker);
+      border-top: 1px solid var(--border);
+      text-align: center;
+      padding: 40px 20px;
+    }
+    footer .footer-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      color: var(--gold);
+      letter-spacing: 2px;
+      margin-bottom: 12px;
+    }
+    footer p {
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 1.8;
+    }
+    footer a { color: var(--gold); text-decoration: none; }
+
+    /* ANIMATIONS */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 4px 20px rgba(37,211,102,0.4); }
+      50%       { box-shadow: 0 4px 32px rgba(37,211,102,0.7); }
+    }
+
+    /* DIVIDER */
+    .divider {
+      width: 60px; height: 2px;
+      background: var(--gold);
+      margin: 0 auto 60px;
+    }
+
+    @media (max-width: 600px) {
+      nav .nav-links { display: none; }
+      .form-row { grid-template-columns: 1fr; }
+      nav { padding: 16px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">
+    TAX RELEIF
+    <span>GST Consultancy Services</span>
+  </div>
+  <div class="nav-links">
+    <a href="#services">Services</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+    <a href="https://www.facebook.com/profile.php?id=61584062553115" target="_blank" title="Facebook">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" style="vertical-align:middle;"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+    </a>
+    <a href="https://www.instagram.com/tax_relief_/" target="_blank" title="Instagram">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+    </a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div style="position:relative; z-index:1;">
+    <div class="badge">✦ Trusted GST Experts ✦</div>
+    <h1>GST Registration<br/>&amp; <em>Filing</em> Services</h1>
+    <p class="hero-sub">The right GST solution for your business — fast, reliable and affordable.</p>
+    <div class="hero-location">📍 Serving All Across Tamil Nadu</div>
+    <div class="hero-btns">
+      <a href="#contact" class="btn-primary">Get Free Consultation</a>
+      <a href="https://wa.me/919361876572" target="_blank" class="btn-outline">💬 WhatsApp Us</a>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <p class="section-label">What We Offer</p>
+  <h2 class="section-title">Our Services</h2>
+  <div class="divider"></div>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-icon">📋</div>
+      <h3>GST Registration</h3>
+      <p>Need a new GST number for your business? We handle hassle-free registration — documents prepared and submitted on your behalf.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🗂️</div>
+      <h3>GST Return Filing</h3>
+      <p>GSTR-1, GSTR-3B, GSTR-9 — monthly, quarterly and annual filings done on time. No late fees, no stress!</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🔄</div>
+      <h3>GST Amendments</h3>
+      <p>Need to update business details? Address, trade name or partner changes — we handle quick and accurate updates.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">❌</div>
+      <h3>GST Cancellation</h3>
+      <p>Closing your business? We follow the proper procedure to cancel your GST registration smoothly and correctly.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">💰</div>
+      <h3>Input Tax Credit</h3>
+      <p>Is your ITC claim matching correctly? We handle reconciliation and help you maximize your Input Tax Credit.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">📞</div>
+      <h3>GST Consultation</h3>
+      <p>Have doubts about GST? Get a personal consultation — over the phone or at our office. All queries answered clearly.</p>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="why-section" id="about">
+  <p class="section-label">Why Choose Us</p>
+  <h2 class="section-title">Why TAX RELEIF?</h2>
+  <div class="divider"></div>
+  <div class="why-grid">
+    <div class="why-item">
+      <h4>100%</h4>
+      <p>Online Process<br/>Anywhere in Tamil Nadu</p>
+    </div>
+    <div class="why-item">
+      <h4>Fast</h4>
+      <p>Quick Turnaround<br/>Same Day Processing</p>
+    </div>
+    <div class="why-item">
+      <h4>Expert</h4>
+      <p>M. Mohanraj<br/>Experienced Consultant</p>
+    </div>
+    <div class="why-item">
+      <h4>₹Low</h4>
+      <p>Affordable Pricing<br/>No Hidden Charges</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT FORM -->
+<section id="contact">
+  <p class="section-label">Get In Touch</p>
+  <h2 class="section-title">Get a Free Consultation</h2>
+  <div class="divider"></div>
+  <div class="contact-wrap">
+    <div class="form-row">
+      <div class="form-group">
+        <label>Your Name</label>
+        <input type="text" id="name" placeholder="Your Full Name" />
+      </div>
+      <div class="form-group">
+        <label>Mobile Number</label>
+        <input type="tel" id="phone" placeholder="9XXXXXXXXX" />
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Service Required</label>
+      <select id="service">
+        <option value="">-- Select a Service --</option>
+        <option>GST Registration</option>
+        <option>GST Return Filing</option>
+        <option>GST Amendment</option>
+        <option>GST Cancellation</option>
+        <option>Input Tax Credit</option>
+        <option>GST Consultation</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Message (Optional)</label>
+      <textarea id="message" placeholder="Tell us about your business..."></textarea>
+    </div>
+    <button class="form-submit" onclick="submitForm()">Submit & Connect on WhatsApp →</button>
+    <div class="success-msg" id="successMsg">
+      ✅ Thank you! Your request has been received. M. Mohanraj will contact you on WhatsApp shortly!
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">TAX RELEIF</div>
+  <p>
+    GST Consultancy Services — Tamil Nadu<br/>
+    M. Mohanraj &nbsp;|&nbsp; <a href="tel:+919361876572">+91 93618 76572</a><br/>
+    <a href="https://wa.me/919361876572" target="_blank">💬 Chat on WhatsApp</a>
+  </p>
+  <div style="margin-top:24px; display:flex; justify-content:center; gap:20px;">
+    <a href="https://www.facebook.com/profile.php?id=61584062553115" target="_blank" style="display:flex;align-items:center;gap:8px;background:#1877F2;color:#fff;padding:10px 22px;border-radius:6px;font-size:0.88rem;font-weight:600;text-decoration:none;transition:opacity 0.2s;" onmouseover="this.style.opacity='0.85'" onmouseout="this.style.opacity='1'">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+      Facebook Page
+    </a>
+    <a href="https://www.instagram.com/tax_relief_/" target="_blank" style="display:flex;align-items:center;gap:8px;background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);color:#fff;padding:10px 22px;border-radius:6px;font-size:0.88rem;font-weight:600;text-decoration:none;transition:opacity 0.2s;" onmouseover="this.style.opacity='0.85'" onmouseout="this.style.opacity='1'">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+      Instagram Page
+    </a>
+  </div>
+  <p style="margin-top:20px; font-size:0.72rem; color:#555;">
+    © 2025 TAX RELEIF. All rights reserved.
+  </p>
+</footer>
+
+<!-- WHATSAPP FLOAT BUTTON -->
+<a class="whatsapp-float" href="https://wa.me/919361876572" target="_blank" title="WhatsApp us">
+  💬
+</a>
+
+<script>
+  function submitForm() {
+    const name = document.getElementById('name').value.trim();
+    const phone = document.getElementById('phone').value.trim();
+    const service = document.getElementById('service').value;
+    const message = document.getElementById('message').value.trim();
+
+    if (!name || !phone || !service) {
+      alert('பெயர், Mobile number மற்றும் Service select பண்ணுங்க!');
+      return;
+    }
+
+    const text = `Hello TAX RELEIF 👋\n\nName: ${name}\nMobile: ${phone}\nService: ${service}\nMessage: ${message || 'N/A'}`;
+    const waURL = `https://wa.me/919361876572?text=${encodeURIComponent(text)}`;
+    window.open(waURL, '_blank');
+
+    document.getElementById('successMsg').style.display = 'block';
+    document.getElementById('name').value = '';
+    document.getElementById('phone').value = '';
+    document.getElementById('service').value = '';
+    document.getElementById('message').value = '';
+  }
+</script>
+
+</body>
+</html>
